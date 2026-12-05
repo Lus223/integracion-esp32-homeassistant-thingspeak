@@ -1,0 +1,79 @@
+# Board: Espressif ESP32 Dev Module
+# Definition: definitions/boards/esp32dev/manifest.yaml
+
+
+esphome:
+  name: parqueadero-iot
+  friendly_name: Parqueadero IoT
+
+esp32:
+  variant: esp32
+  framework:
+    type: arduino
+
+# Registro de eventos
+logger:
+
+# Comunicacion con Home Assistant
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+# Actualizaciones inalambricas
+ota:
+  - platform: esphome
+
+# Conexion Wi-Fi
+wifi:
+  ssid: "TU_RED_WIFI"
+  password: "TU_CONTRASEÑA"
+
+  ap:
+    ssid: "parqueadero-iot Fallback Hotspot"
+    password: "TU_PASSWORD_AP"
+
+captive_portal:
+
+# Sensor ultrasonico Parallax PING
+sensor:
+  - platform: template
+    name: "Distancia"
+    id: distancia
+    unit_of_measurement: "cm"
+    device_class: distance
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 2s
+    lambda: |-
+      pinMode(25, OUTPUT);
+      digitalWrite(25, LOW);
+      delayMicroseconds(5);
+      digitalWrite(25, HIGH);
+      delayMicroseconds(10);
+      digitalWrite(25, LOW);
+      pinMode(25, INPUT);
+
+      unsigned long duracion = pulseIn(25, HIGH, 25000);
+
+      if (duracion == 0) {
+        return NAN;
+      }
+
+      return duracion * 0.0343 / 2.0;
+
+  # Deteccion de proximidad
+  - platform: template
+    name: "Proximidad"
+    id: proximidad
+    accuracy_decimals: 0
+    update_interval: 2s
+    lambda: |-
+      if (isnan(id(distancia).state)) {
+        return NAN;
+      }
+
+      if (id(distancia).state < 15.0) {
+        return 1.0;
+      }
+
+      return 0.0;

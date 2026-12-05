@@ -1,0 +1,12 @@
+- id: '1796441192577'
+  alias: Envio automatico de datos a ThingSpeak
+  description: ''
+  triggers:
+  - trigger: time_pattern
+    seconds: /20
+  conditions: []
+  actions:
+  - action: rest_command.enviar_thingspeak
+    metadata: {}
+    data: {}
+  mode: single

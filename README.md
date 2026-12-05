@@ -84,3 +84,10 @@ En esta sección se incluirán las capturas del montaje, la configuración, el d
 ## Seguridad
 
 Por motivos de seguridad, las contraseñas y claves API no se incluyen en este repositorio.
+
+## Organización del repositorio
+
+- [ESPHome](./ESPHome): Código fuente del ESP32 y configuración del sensor ultrasónico.
+- [Home Assistant](./HOME_ASSISTANT): Archivos de configuración, automatización y comunicación HTTP POST.
+- [ThingSpeak](./THINGSPEAK): Documentación del canal y almacenamiento de datos en la nube.
+- [Evidencias](./evidencias): Montaje físico, diagrama de conexiones, pruebas de funcionamiento y gráficas del sistema.

@@ -1,0 +1,9 @@
+# Protección de credenciales
+secrets.yaml
+.env
+
+# Archivos generados por ESPHome
+.esphome/
+.storage/
+*.log
+__pycache__/

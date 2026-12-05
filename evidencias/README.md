@@ -51,3 +51,9 @@ La evidencia muestra 320 registros almacenados y las variaciones de las medicion
 ## 7. Resultados obtenidos
 
 Las evidencias muestran la adquisición de datos mediante el sensor ultrasónico, su visualización en Home Assistant y su almacenamiento en ThingSpeak mediante comunicación HTTP POST automatizada.
+
+## 8. Configuración del canal ThingSpeak
+
+Configuración del canal utilizado para el almacenamiento de datos en la nube, donde se habilitaron dos campos para registrar la distancia en centímetros y el estado de proximidad (0 o 1).
+
+![Configuración del canal ThingSpeak](ThingSpeak_Configuracion_Canal.png)

@@ -66,6 +66,21 @@ El canal de ThingSpeak contiene dos campos:
 - Field 1: Distancia (cm).
 - Field 2: Proximidad (0 o 1).
 
+## Ejemplo del payload HTTP POST
+
+Home Assistant envía los datos a ThingSpeak mediante solicitudes HTTP POST cada 20 segundos.
+
+Ejemplo del payload:
+
+`field1=12.5&field2=1`
+
+- Field 1: Distancia medida en centímetros.
+- Field 2: Estado de proximidad (0: sin detección, 1: con detección).
+
+En este ejemplo, el sensor registra una distancia de 12.5 cm y detecta la presencia de un objeto.
+
+La API Key se administra mediante secrets.yaml y no se publica en el repositorio.
+
 ## Resultados
 
 Durante las pruebas realizadas se observaron cambios en las mediciones al acercar y retirar objetos del sensor. Estos cambios se reflejaron en los indicadores de Home Assistant y en las gráficas de ThingSpeak.

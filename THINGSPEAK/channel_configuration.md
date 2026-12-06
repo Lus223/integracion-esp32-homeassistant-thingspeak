@@ -31,3 +31,11 @@ La clave de escritura API se almacena en el archivo secrets.yaml de Home Assista
 ## Visualización
 
 ThingSpeak permite almacenar los datos en la nube y visualizar el comportamiento de la distancia y la detección de objetos mediante gráficas históricas.
+
+## Información de acceso al canal
+
+- Channel ID: 3610205
+- Plataforma: ThingSpeak
+- Enlace: https://thingspeak.mathworks.com/channels/3610205
+
+Las credenciales de acceso se mantienen protegidas y no se publican en el repositorio.
